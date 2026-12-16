@@ -1,95 +1,162 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DarkButton } from "@/components/Button";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Services | Safe-T Consultancy",
+  title: "Services | Safe T Consultancy",
   description:
-    "Technical consultancy, inspection and commissioning, documentation and systems, and operational readiness support for superyacht new build and refit projects.",
+    "Four packages for yacht captains, managers and owners: refit project management, warranty opener, new build assurance and new build set-up.",
 };
 
-const services = [
-  {
-    title: "Technical consultancy",
-    hook: "Catch design and system issues before they become expensive change orders.",
-    items: ["Design review", "System assessment", "Engineering input during build"],
-  },
-  {
-    title: "Inspection and commissioning",
-    hook: "Independent verification that systems perform as specified before handover, not after.",
-    items: ["Pre-commissioning inspections", "FAT / SAT witnessing", "System validation"],
-  },
-  {
-    title: "Documentation and systems",
-    hook: "Leave the vessel with manuals and maintenance plans the crew will actually use.",
-    items: ["O&M manual development", "Planned maintenance setup", "Spare parts strategy"],
-  },
-  {
-    title: "Operational readiness",
-    hook: "Crew and procedures ready for survey and real-world operation, not just paperwork.",
-    items: ["SOP development", "Safety systems (SSOW)", "Crew technical structure"],
-  },
-];
-
-export default function Services() {
+export default function ServicesPage() {
   return (
-    <div>
-      <section className="bg-navy text-white">
-        <div className="mx-auto max-w-4xl px-6 py-20 text-center">
-          <p className="text-xs tracking-widest text-accent uppercase mb-4">Services</p>
-          <h1 className="text-3xl md:text-4xl font-semibold">
-            Targeted support across the full project lifecycle
-          </h1>
-        </div>
-      </section>
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <SiteHeader variant="marine" currentPath="/services" />
 
-      <section className="mx-auto max-w-5xl px-6 py-16 grid md:grid-cols-2 gap-6">
-        {services.map((s) => (
-          <div key={s.title} className="rounded-lg border border-black/10 p-6">
-            <h2 className="text-lg font-medium text-navy mb-2">{s.title}</h2>
-            <p className="text-sm text-neutral-600 mb-4">{s.hook}</p>
-            <ul className="space-y-1.5 text-sm text-neutral-700">
-              {s.items.map((i) => (
-                <li key={i} className="flex gap-2">
-                  <span className="text-navy-light">-</span>
-                  {i}
-                </li>
-              ))}
-            </ul>
+      <main id="main">
+
+        <section className="page-hero dark">
+          <div className="wrap">
+            <span className="eyebrow">Services</span>
+            <h1>Four packages, one technical lead.</h1>
+            <p className="lede">Each package has a defined scope, agreed in writing before work starts. They can run alone or in sequence on the same vessel. Lithium-ion systems are covered inside the work wherever they arise.</p>
           </div>
-        ))}
-      </section>
+        </section>
 
-      <section className="bg-sand">
-        <div className="mx-auto max-w-5xl px-6 py-14 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <p className="text-xs tracking-widest text-navy-light uppercase mb-2">
-              MGN 681 lithium-ion compliance
-            </p>
-            <h2 className="text-xl font-semibold text-navy">
-              End-to-end support for lithium-ion battery compliance
-            </h2>
-            <p className="text-neutral-600 mt-2 max-w-xl">
-              Hazard identification, risk assessment, design review, operational procedures, and
-              onboard training.
-            </p>
+        <div className="section">
+          <div className="wrap">
+
+            <section className="pkg" id="refit">
+              <div className="pkg-title">
+                <span className="eyebrow">Package</span>
+                <h2>Refit project management</h2>
+                <p>The technical lead for the whole refit, from specification to close-out.</p>
+              </div>
+              <div className="pkg-body">
+                <div className="facet">
+                  <span className="k">For</span>
+                  <p>Owners, managers and captains planning a refit who need a technical project lead.</p>
+                </div>
+                <div className="facet">
+                  <span className="k">Included</span>
+                  <ul className="ticks">
+                    <li>Specification and tender</li>
+                    <li>Procurement and contractor management</li>
+                    <li>Documentation</li>
+                    <li>Budget control</li>
+                    <li>Weekly reports</li>
+                    <li>Close-out</li>
+                  </ul>
+                </div>
+                <div className="facet">
+                  <span className="k">Timing</span>
+                  <p>Planning can begin 6 to 12 months before the yard period.</p>
+                </div>
+              </div>
+            </section>
+
+            <section className="pkg" id="warranty">
+              <div className="pkg-title">
+                <span className="eyebrow">Package</span>
+                <h2>Warranty opener</h2>
+                <p>Turn a scattered list of defects into a case the yard has to answer.</p>
+              </div>
+              <div className="pkg-body">
+                <div className="facet">
+                  <span className="k">For</span>
+                  <p>Captains and managers on a recently delivered vessel, and owners&apos; representatives who need the position understood.</p>
+                </div>
+                <div className="facet">
+                  <span className="k">Included</span>
+                  <ul className="ticks">
+                    <li>Assessment of the defects on board</li>
+                    <li>A case built with the captain and crew, with evidence attached to each item</li>
+                    <li>Items raised with, and pursued against, the yard</li>
+                    <li>Monthly status report</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section className="pkg" id="assurance">
+              <div className="pkg-title">
+                <span className="eyebrow">Package</span>
+                <h2>New build assurance</h2>
+                <p>Find the defects while the yard is still obliged to fix them before acceptance.</p>
+              </div>
+              <div className="pkg-body">
+                <div className="facet">
+                  <span className="k">For</span>
+                  <p>Owners, owners&apos; representatives and captains with a vessel under construction.</p>
+                </div>
+                <div className="facet">
+                  <span className="k">Included</span>
+                  <ul className="ticks">
+                    <li>Oversight of the build against the contract specification</li>
+                    <li>Defects identified before acceptance</li>
+                    <li>A written sign-off position you can rely on at handover</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section className="pkg" id="setup">
+              <div className="pkg-title">
+                <span className="eyebrow">Package</span>
+                <h2>New build set-up</h2>
+                <p>A crew that takes over a working system, not a box of manuals.</p>
+              </div>
+              <div className="pkg-body">
+                <div className="facet">
+                  <span className="k">For</span>
+                  <p>Captains and managers taking delivery of a new vessel.</p>
+                </div>
+                <div className="facet">
+                  <span className="k">Included</span>
+                  <ul className="ticks">
+                    <li>Planned maintenance system</li>
+                    <li>Compliance structure</li>
+                    <li>Spares planning</li>
+                    <li>Procedures</li>
+                    <li>Handover</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
           </div>
-          <Link
-            href="/mgn-681"
-            className="inline-flex items-center justify-center rounded-md bg-navy px-6 py-3 text-sm font-medium text-white hover:bg-navy-light transition-colors whitespace-nowrap"
-          >
-            Learn more
-          </Link>
         </div>
-      </section>
 
-      <section className="mx-auto max-w-5xl px-6 py-14 text-center">
-        <h2 className="text-xl font-semibold text-navy mb-3">Work with us</h2>
-        <p className="text-neutral-600 max-w-xl mx-auto mb-6">
-          For technical support across new build, refit, or commissioning phases.
-        </p>
-        <DarkButton href="/contact">Book a consultation</DarkButton>
-      </section>
-    </div>
+        <section className="section tint">
+          <div className="wrap cols-2">
+            <div className="aside-block" id="lithium-ion">
+              <span className="eyebrow">Also available</span>
+              <h3>Lithium-ion battery compliance review</h3>
+              <p>A review of your lithium-ion battery storage, charging and onboard procedures against flag and class requirements, including MGN 681 Amendment 1. Scoped per boat.</p>
+              <p className="muted">UK Type Approval for lithium-ion charging and storage containers on UK-registered yachts applies from 1 January 2027.</p>
+            </div>
+            <div className="aside-block">
+              <span className="eyebrow">Also available</span>
+              <h3>Owner survey and snagging</h3>
+              <p>An engineer&apos;s survey and snagging list for an owner, owner&apos;s representative, captain or manager.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="cta-band dark">
+          <div className="wrap cta">
+            <span className="eyebrow">Start here</span>
+            <h2>Not sure which package fits?</h2>
+            <p className="lede">Send a short brief and we will say which one we would start with.</p>
+            <Link className="btn" href="/contact">Send a short brief</Link>
+          </div>
+        </section>
+
+      </main>
+
+      <SiteFooter variant="marine" />
+    </>
   );
 }

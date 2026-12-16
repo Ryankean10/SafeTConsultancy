@@ -1,66 +1,70 @@
 import type { Metadata } from "next";
-import ContactForm from "./ContactForm";
+import Link from "next/link";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import CopyEmailButton from "./CopyEmailButton";
 
 export const metadata: Metadata = {
-  title: "Contact | Safe-T Consultancy",
+  title: "Contact | Safe T Consultancy",
   description:
-    "Get in touch with Safe-T Consultancy for superyacht technical, safety, and project management enquiries. Available worldwide.",
+    "Send a short brief to Safe T Consultancy: vessel, stage, and what is wrong or planned.",
 };
 
-export default function Contact() {
+export default function ContactPage() {
   return (
-    <div>
-      <section className="bg-navy text-white">
-        <div className="mx-auto max-w-4xl px-6 py-20 text-center">
-          <p className="text-xs tracking-widest text-accent uppercase mb-4">Contact</p>
-          <h1 className="text-3xl md:text-4xl font-semibold">Discuss your project</h1>
-          <p className="mt-4 text-white/80 max-w-xl mx-auto">
-            For project enquiries or technical consultancy support, get in touch below. Available
-            worldwide across the superyacht circuit - Mediterranean, Caribbean, Middle East, and
-            beyond.
-          </p>
-        </div>
-      </section>
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <SiteHeader variant="marine" currentPath="/contact" />
 
-      <section className="mx-auto max-w-4xl px-6 py-16 grid md:grid-cols-2 gap-12">
-        <div>
-          <h2 className="text-lg font-medium text-navy mb-4">Send an enquiry</h2>
-          <ContactForm />
-        </div>
+      <main id="main">
 
-        <div>
-          <h2 className="text-lg font-medium text-navy mb-4">Direct contact</h2>
-          <div className="space-y-3 text-sm text-neutral-700">
-            <p>
-              <a href="mailto:admin@safetconsultancy.co.uk" className="text-navy-light hover:underline">
-                admin@safetconsultancy.co.uk
-              </a>
-            </p>
-            <p>
-              <a href="tel:+447598242015" className="text-navy-light hover:underline">
-                +44 7598 242 015
-              </a>
-            </p>
-            <p className="text-neutral-500">Typical response time: within 1 business day.</p>
+        <section className="page-hero dark">
+          <div className="wrap">
+            <span className="eyebrow">Contact</span>
+            <h1>Send a short brief.</h1>
+            <p className="lede">A few lines is enough. We take the rest on a scoping call, and you get a written scope before any work starts.</p>
           </div>
+        </section>
 
-          <div className="mt-8 rounded-lg border border-black/10 p-6 bg-sand">
-            <p className="text-sm font-medium text-navy mb-2">Prefer to book directly?</p>
-            <p className="text-sm text-neutral-600 mb-4">
-              Book a consultation slot directly on the calendar, no need to wait for an email
-              reply.
-            </p>
-            <a
-              href="https://calendar.app.google/JFuVWgQ9Bscr2YdT6"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-navy-light hover:underline"
-            >
-              Book a consultation -&gt;
-            </a>
+        <section className="section">
+          <div className="wrap contact-grid">
+
+            <div className="prose">
+              <h2>Useful to include</h2>
+              <ul className="ticks">
+                <li>The vessel&apos;s length, and the yard or builder</li>
+                <li>Where it is: under construction, delivered, or heading into a refit</li>
+                <li>What has gone wrong, or what is planned</li>
+                <li>Your role: captain, manager, owner&apos;s representative or adviser</li>
+                <li>Any dates that matter, such as delivery, the end of a warranty period or a yard slot</li>
+              </ul>
+            </div>
+
+            <div className="aside-block">
+              <span className="eyebrow">Email</span>
+              <p className="addr">admin@safetconsultancy.co.uk</p>
+              <div className="actions">
+                <Link
+                  className="btn"
+                  href="mailto:admin@safetconsultancy.co.uk?subject=Brief%20for%20Safe%20T%20Consultancy&body=Vessel%20length%20and%20yard%3A%0AStage%20(build%2C%20delivered%2C%20refit)%3A%0AWhat%20is%20wrong%20or%20planned%3A%0AMy%20role%3A%0AKey%20dates%3A"
+                >
+                  Email a brief
+                </Link>
+                <CopyEmailButton />
+              </div>
+              <dl className="facts-light" style={{width:"100%"}}>
+                <div><dt>Phone</dt><dd><Link className="link" href="tel:+447598242015">+44 7598 242 015</Link></dd></div>
+                <div><dt>Based</dt><dd>Glasgow, United Kingdom</dd></div>
+                <div><dt>Working</dt><dd>On the vessel, in the Mediterranean and the US</dd></div>
+              </dl>
+            </div>
+
           </div>
-        </div>
-      </section>
-    </div>
+        </section>
+
+      </main>
+
+      <SiteFooter variant="marine" />
+    </>
   );
 }

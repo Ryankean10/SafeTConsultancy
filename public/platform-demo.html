@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform demo | Safe T Consultancy</title>
+<meta name="claude:search" content="Interactive demo of a project, people and compliance management platform for energy and high voltage contractors, filled with invented sample data. A light app interface with a left sidebar and six screens: dashboard, resource schedule, team and credentials (SAP and AP authorisations), equipment and calibration, work planner, and an AI assistant with sample questions. A navy banner marks it as a demo.">
+<meta name="description" content="Try the platform: resource scheduling, SAP and personnel compliance, equipment, planning and AI tools, shown with sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8fafc;--surface:#fff;--elev:#f1f5f9;--border:#e2e8f0;
+  --ink:#0f172a;--ink2:#334155;--muted:#64748b;
+  --accent:#13294b;--accent-soft:rgba(19,41,75,.07);--brass:#b08d57;
+  --ok:#16a34a;--ok-bg:#f0fdf4;--warn:#ca8a04;--warn-bg:#fefce8;--bad:#dc2626;--bad-bg:#fef2f2;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+a{color:inherit}
+.banner{background:#0b1b33;color:#cbd5e1;font-size:12.5px;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:9px 18px;flex-wrap:wrap}
+.banner b{color:#cfae75;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11px;margin-right:8px}
+.banner a{color:#fff;text-decoration:none;border:1px solid #cfae75;padding:5px 12px;font-size:12px;letter-spacing:.05em}
+.banner a:hover{background:#cfae75;color:#0b1b33}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 41px)}
+aside{background:var(--surface);border-right:1px solid var(--border);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;border-bottom:1px solid var(--border);margin-bottom:10px}
+.logo .mk{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#cfae75;display:grid;place-items:center;font-weight:700;font-size:13px}
+.logo .nm{font-weight:600;font-size:14px;color:#1e3a6b}
+.logo .sb{font-size:11px;color:var(--muted)}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;color:#1e3a6b;font-weight:500;font-size:13.5px}
+.nav button:hover{background:rgba(30,58,107,.06)}
+.nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav button:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+.nav svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side-foot{margin-top:auto;font-size:11.5px;color:var(--muted);padding:12px 8px 0;border-top:1px solid var(--border)}
+main{padding:26px clamp(16px,3vw,36px) 48px;min-width:0}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.ph h1{font-size:21px;margin:0 0 3px;font-weight:650;letter-spacing:-.01em}
+.ph p{margin:0;color:var(--muted);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.kpi{padding:15px 16px}
+.kpi .l{font-size:12px;color:var(--muted);margin-bottom:6px}
+.kpi .v{font-size:26px;font-weight:650;letter-spacing:-.02em}
+.kpi .s{font-size:12px;margin-top:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.card h2{font-size:14px;margin:0;padding:13px 16px;border-bottom:1px solid var(--border);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.card h2 span{font-weight:400;color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;padding:9px 16px;border-bottom:1px solid var(--border);background:#fbfcfe}
+td{padding:10px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.chip{display:inline-block;font-size:11.5px;font-weight:500;padding:2px 8px;border-radius:999px;border:1px solid;white-space:nowrap}
+.c-ok{background:var(--ok-bg);color:var(--ok);border-color:#bbf7d0}
+.c-warn{background:var(--warn-bg);color:var(--warn);border-color:#fde68a}
+.c-bad{background:var(--bad-bg);color:var(--bad);border-color:#fecaca}
+.c-neu{background:#f8fafc;color:var(--muted);border-color:var(--border)}
+.c-stage{background:#eef2f9;color:#1e3a6b;border-color:#d4dcea}
+.alerts{list-style:none;margin:0;padding:6px 0}
+.alerts li{display:flex;gap:10px;padding:9px 16px;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}
+.bar{height:6px;border-radius:3px;background:var(--elev);overflow:hidden;margin-top:6px;min-width:90px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.muted{color:var(--muted)}
+.sub{font-size:12px;color:var(--muted)}
+/* schedule */
+.sched td,.sched th{padding:7px 8px;text-align:center;border-left:1px solid var(--border)}
+.sched td:first-child,.sched th:first-child{text-align:left;border-left:0;padding-left:16px;min-width:170px}
+.slot{font-size:11.5px;font-weight:500;border-radius:6px;padding:5px 4px;line-height:1.2}
+.p1{background:#e0e8f5;color:#1e3a6b}.p2{background:#f3ead9;color:#7a5a24}.p3{background:#e3f1ea;color:#166534}.p4{background:#efe7f6;color:#5b2d82}
+.slot.clash{background:var(--bad-bg);color:var(--bad);outline:1px solid #fecaca}
+.slot.flag{box-shadow:inset 3px 0 0 var(--bad)}
+.slot.off{background:#f1f5f9;color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 2px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{all:unset;cursor:pointer;font-size:12.5px;padding:6px 11px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink2)}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.filters button:focus-visible{outline:2px solid var(--brass)}
+/* gantt */
+.gantt{display:grid;grid-template-columns:200px minmax(0,1fr);font-size:12.5px}
+.gantt .hd{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--border);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.gantt .hd div{padding:8px 0 8px 6px;border-left:1px solid var(--border)}
+.gantt .lbl{padding:9px 16px;border-bottom:1px solid var(--border)}
+.gantt .lane{position:relative;border-bottom:1px solid var(--border);background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/12 - 1px),var(--border) calc(100%/12 - 1px),var(--border) calc(100%/12))}
+.gantt .bk{position:absolute;top:8px;bottom:8px;border-radius:5px;font-size:11px;color:#fff;padding:3px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today{position:absolute;top:0;bottom:0;width:2px;background:var(--brass)}
+/* ai */
+.chat{display:flex;flex-direction:column;height:min(620px,70vh)}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:78%;padding:10px 13px;border-radius:12px;font-size:13.5px;white-space:pre-line}
+.m.u{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.m.a{align-self:flex-start;background:var(--elev);border-bottom-left-radius:4px}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--border)}
+.sugs button{all:unset;cursor:pointer;font-size:12.5px;padding:7px 11px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink2)}
+.sugs button:hover{border-color:var(--accent);color:var(--accent)}
+.sugs button:focus-visible{outline:2px solid var(--brass)}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+.mobnav{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  aside{display:none}
+  .mobnav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--border)}
+  .mobnav button{all:unset;cursor:pointer;font-size:13px;padding:7px 11px;border-radius:8px;white-space:nowrap;color:#1e3a6b}
+  .mobnav button[aria-current="page"]{background:var(--accent-soft);font-weight:600}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .gantt{grid-template-columns:120px minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="banner"><div><b>Demo</b>Sample data only. Every project, person, site and figure on this page is invented.</div><a href="energy.html">Back to Energy</a></div>
+<nav class="mobnav" aria-label="Demo screens" id="mobnav"></nav>
+<div class="app">
+  <aside>
+    <div class="logo"><div class="mk">ST</div><div><div class="nm">Project platform</div><div class="sb">Demo workspace</div></div></div>
+    <div class="nav" id="nav" role="navigation" aria-label="Demo screens"></div>
+    <div class="side-foot">Signed in as Demo Admin<br>Sample Energy Contractor Ltd</div>
+  </aside>
+  <main id="view" tabindex="-1"></main>
+</div>
+
+<script>
+(function(){
+/* ── Invented sample data. Nothing here comes from a real client. ───────── */
+var TODAY = new Date(2027,0,18);
+function d(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function days(a){return Math.round((a-TODAY)/864e5);}
+function fmt(x){return x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+
+var PROJECTS=[
+ {id:'p1',name:'Project Alder',type:'50 MW battery storage',site:'Site A, Central Belt',stage:'Commissioning',pct:82,lead:'R. Hale'},
+ {id:'p2',name:'Project Birch',type:'33 kV substation extension',site:'Site B, Fife',stage:'Construction',pct:46,lead:'T. Okafor'},
+ {id:'p3',name:'Project Cedar',type:'20 MW battery storage',site:'Site C, Ayrshire',stage:'Pre-construction',pct:18,lead:'R. Hale'},
+ {id:'p4',name:'Project Dunmore',type:'11 kV cable and RMU works',site:'Site D, Lothian',stage:'Energisation',pct:93,lead:'S. Brennan'}
+];
+var PEOPLE=[
+ {n:'Alex Morrow',r:'Senior Authorised Person',auth:[['SAP 33 kV','2027-09-30'],['AP 11 kV','2027-09-30']],tk:[['ECS Gold','2028-02-01'],['First aid at work','2027-02-04']]},
+ {n:'Priya Nandakumar',r:'Authorised Person',auth:[['AP 33 kV','2027-02-10']],tk:[['ECS Gold','2027-11-20'],['IPAF 3a/3b','2027-06-14']]},
+ {n:'Callum Reid',r:'HV Jointer',auth:[['CP 11 kV','2027-08-01']],tk:[['NRSWA operative','2026-12-30'],['ECS Gold','2027-05-11']]},
+ {n:'Hannah Doyle',r:'Commissioning Engineer',auth:[['CP 33 kV','2027-12-01']],tk:[['ECS Gold','2028-03-03'],['Confined space','2027-01-29']]},
+ {n:'Marek Nowak',r:'Electrician',auth:[['CP LV','2027-10-10']],tk:[['ECS Gold','2027-09-09'],['PASMA','2027-07-21']]},
+ {n:'Jordan Ellis',r:'Site Supervisor',auth:[],tk:[['SMSTS','2027-04-02'],['First aid at work','2027-08-15']]},
+ {n:'Fiona Grant',r:'Authorised Person',auth:[['AP 11 kV','2027-05-19']],tk:[['ECS Gold','2026-12-02'],['IPAF 3a/3b','2027-10-30']]},
+ {n:'Owen Barr',r:'Cable Puller',auth:[],tk:[['CSCS Labourer','2027-06-06'],['Manual handling','2027-03-12']]}
+];
+var DAYS=['Mon 18','Tue 19','Wed 20','Thu 21','Fri 22','Sat 23','Sun 24'];
+var SCHED={ /* person index -> 7 day codes: p1..p4, 'off', '' */
+ 0:['p1','p1','p4','p4','p1','',''],
+ 1:['p2','p2','p2','p2','p2','',''],
+ 2:['p4','p4','p4','p4','p4','p4',''],
+ 3:['p1','p1','p1','p1','p1','',''],
+ 4:['p2','p2',['p2','p3'],'p2','p2','',''],
+ 5:['p3','p3','p3','p3','p3','',''],
+ 6:['off','off','off','p4','p4','',''],
+ 7:['p2','p2','p2','p2','','','']
+};
+var EQUIP=[
+ ['HV test set 60 kV','HVT-014','Calibration','2027-03-22','Project Alder'],
+ ['Insulation resistance tester','IRT-102','Calibration','2027-01-25','Project Birch'],
+ ['Phasing sticks 33 kV','PHS-007','Inspection','2027-06-01','Stores'],
+ ['Cable fault locator','CFL-003','Calibration','2026-12-28','Project Dunmore'],
+ ['Earthing set 11 kV','ERT-021','Inspection','2027-02-14','Project Dunmore'],
+ ['Multifunction tester','MFT-118','Calibration','2027-08-09','Project Cedar'],
+ ['Voltage indicator and prover','VIP-056','Calibration','2027-04-30','Project Alder']
+];
+var PLAN=[
+ ['Project Alder',[['Construction',0,2,'#1e3a6b'],['Commissioning',1.5,4,'#b08d57'],['Handover',4,5,'#166534']]],
+ ['Project Birch',[['Civils',0,3,'#64748b'],['Construction',2,7,'#1e3a6b'],['Energisation',7,8.5,'#b08d57']]],
+ ['Project Cedar',[['Design',0,2,'#64748b'],['Procurement',1.5,4.5,'#5b2d82'],['Construction',4.5,10,'#1e3a6b']]],
+ ['Project Dunmore',[['Jointing',0,1,'#1e3a6b'],['Energisation',0.8,1.6,'#b08d57'],['Close-out',1.6,2.5,'#166534']]]
+];
+
+/* ── helpers ─────────────────────────────────────────────────────────────── */
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function expChip(date){var n=days(d(date));
+  if(n<0)return '<span class="chip c-bad">Expired '+fmt(d(date))+'</span>';
+  if(n<=30)return '<span class="chip c-warn">'+n+' days left</span>';
+  return '<span class="chip c-ok">Valid to '+fmt(d(date))+'</span>';}
+function allExpiries(){var out=[];PEOPLE.forEach(function(p){p.auth.concat(p.tk).forEach(function(t){out.push({who:p.n,what:t[0],date:t[1],n:days(d(t[1]))});});});return out;}
+function clashes(){var c=[];Object.keys(SCHED).forEach(function(i){SCHED[i].forEach(function(v,j){if(Array.isArray(v))c.push({who:PEOPLE[i].n,day:DAYS[j],a:v});});});return c;}
+function pname(id){for(var i=0;i<PROJECTS.length;i++)if(PROJECTS[i].id===id)return PROJECTS[i].name;return id;}
+var ICON={
+ dash:'<path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/>',
+ sched:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/>',
+ team:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/>',
+ equip:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+ plan:'<path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/>',
+ ai:'<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/>'
+};
+var SCREENS=[['dash','Dashboard'],['sched','Resource schedule'],['team','Team and credentials'],['equip','Equipment'],['plan','Work planner'],['ai','AI agents']];
+
+/* ── screens ─────────────────────────────────────────────────────────────── */
+function dash(){
+  var ex=allExpiries(),soon=ex.filter(function(e){return e.n>=0&&e.n<=30}),gone=ex.filter(function(e){return e.n<0});
+  var cal=EQUIP.filter(function(e){return days(d(e[3]))<=30});
+  var onsite=Object.keys(SCHED).filter(function(i){return SCHED[i].some(function(v){return v&&v!=='off'})}).length;
+  var cl=clashes();
+  var rows=PROJECTS.map(function(p){return '<tr><td><b>'+p.name+'</b><div class="sub">'+p.type+', '+p.site+'</div></td><td><span class="chip c-stage">'+p.stage+'</span></td><td>'+p.pct+'%<div class="bar"><i style="width:'+p.pct+'%"></i></div></td><td>'+p.lead+'</td></tr>';}).join('');
+  var al=[];
+  gone.forEach(function(e){al.push(['var(--bad)','<b>'+e.who+'</b>: '+e.what+' expired '+fmt(d(e.date))]);});
+  cl.forEach(function(c){al.push(['var(--bad)','<b>'+c.who+'</b> booked on two projects on '+c.day]);});
+  soon.forEach(function(e){al.push(['var(--warn)','<b>'+e.who+'</b>: '+e.what+' expires in '+e.n+' days']);});
+  cal.forEach(function(e){var n=days(d(e[3]));al.push([n<0?'var(--bad)':'var(--warn)','<b>'+e[0]+'</b> ('+e[1]+') '+(n<0?'calibration overdue':'calibration due in '+n+' days')]);});
+  return head('Dashboard','HV and battery storage projects overview, week of 18 January 2027')+
+  '<div class="kpis">'+kpi('Live projects',PROJECTS.length,'2 energising this quarter','var(--muted)')+kpi('People booked this week',onsite,cl.length+' clash to resolve','var(--bad)')+kpi('Credentials expired or due',gone.length+soon.length,gone.length+' expired, '+soon.length+' due in 30 days','var(--warn)')+kpi('Equipment due calibration',cal.length,'within 30 days','var(--warn)')+'</div>'+
+  '<div class="grid2"><div class="card"><h2>Projects <span>'+PROJECTS.length+' live</span></h2><div class="scroll"><table><thead><tr><th>Project</th><th>Stage</th><th>Progress</th><th>Lead</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'+
+  '<div class="card"><h2>Needs attention <span>'+al.length+'</span></h2><ul class="alerts">'+al.map(function(a){return '<li><span class="dot" style="background:'+a[0]+'"></span><span>'+a[1]+'</span></li>'}).join('')+'</ul></div></div>';
+}
+function kpi(l,v,s,c){return '<div class="card kpi"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="s" style="color:'+c+'">'+s+'</div></div>';}
+function head(t,s,right){return '<div class="ph"><div><h1>'+t+'</h1><p>'+s+'</p></div>'+(right||'')+'</div>';}
+
+var schedFilter='all';
+function sched(){
+  var f='<div class="filters" role="group" aria-label="Filter by project">'+[['all','All projects']].concat(PROJECTS.map(function(p){return[p.id,p.name]})).map(function(b){return '<button type="button" data-f="'+b[0]+'" aria-pressed="'+(schedFilter===b[0])+'">'+b[1]+'</button>'}).join('')+'</div>';
+  var rows=Object.keys(SCHED).map(function(i){var p=PEOPLE[i];var cells=SCHED[i];
+    if(schedFilter!=='all'&&!cells.some(function(v){return v===schedFilter||(Array.isArray(v)&&v.indexOf(schedFilter)>-1)}))return '';
+    var bad=p.auth.concat(p.tk).some(function(x){return days(d(x[1]))<0});
+    return '<tr><td><b>'+p.n+'</b><div class="sub">'+p.r+(bad?' <span class="chip c-bad" style="margin-left:4px">Expired credential</span>':'')+'</div></td>'+cells.map(function(v){
+      if(!v)return '<td></td>';
+      if(v==='off')return '<td><div class="slot off">Holiday</div></td>';
+      if(Array.isArray(v))return '<td><div class="slot clash" title="Booked on two projects">Clash<br>'+v.map(pname).map(function(s){return s.replace('Project ','')}).join(' / ')+'</div></td>';
+      var dim=schedFilter!=='all'&&v!==schedFilter?' style="opacity:.3"':'';
+      var fl=bad?' flag" title="Booked with an expired credential':'';
+      return '<td><div class="slot '+v+fl+'"'+dim+'>'+pname(v).replace('Project ','')+'</div></td>';}).join('')+'</tr>';}).join('');
+  return head('Resource schedule','Who is where, week commencing 18 January 2027',f)+
+  '<div class="card scroll"><table class="sched"><thead><tr><th>Person</th>'+DAYS.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+
+  '<div class="legend">'+PROJECTS.map(function(p){return '<span><i class="'+p.id+'"></i>'+p.name+'</span>'}).join('')+'<span><i style="background:var(--bad-bg);outline:1px solid #fecaca"></i>Clash</span><span><i style="background:#f1f5f9"></i>Holiday</span></div>';
+}
+function team(){
+  var rows=PEOPLE.map(function(p){
+    var a=p.auth.length?p.auth.map(function(x){return '<div style="margin-bottom:4px"><b>'+x[0]+'</b> '+expChip(x[1])+'</div>'}).join(''):'<span class="muted">None</span>';
+    var t=p.tk.map(function(x){return '<div style="margin-bottom:4px">'+x[0]+' '+expChip(x[1])+'</div>'}).join('');
+    var worst=Math.min.apply(null,p.auth.concat(p.tk).map(function(x){return days(d(x[1]))}));
+    var st=worst<0?'<span class="chip c-bad">Not fit to deploy</span>':worst<=30?'<span class="chip c-warn">Renewal due</span>':'<span class="chip c-ok">Compliant</span>';
+    return '<tr><td><b>'+p.n+'</b><div class="sub">'+p.r+'</div></td><td>'+a+'</td><td>'+t+'</td><td>'+st+'</td></tr>';}).join('');
+  return head('Team and credentials','Safety rules authorisations, competence cards and training, with expiry tracking')+
+  '<div class="card scroll"><table><thead><tr><th>Person</th><th>Authorisations (SAP, AP, CP)</th><th>Cards and training</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+  '<p class="note">Status is worked out from the earliest expiry. Someone with an expired authorisation or card is flagged before they are booked onto a job.</p>';
+}
+function equip(){
+  var rows=EQUIP.map(function(e){return '<tr><td><b>'+e[0]+'</b></td><td>'+e[1]+'</td><td>'+e[2]+'</td><td>'+expChip(e[3]).replace('Valid to','Due').replace('Expired','Overdue since')+'</td><td>'+e[4]+'</td></tr>'}).join('');
+  return head('Equipment','Test equipment and safety kit register, with calibration and inspection dates')+
+  '<div class="card scroll"><table><thead><tr><th>Item</th><th>Asset no.</th><th>Check</th><th>Next due</th><th>Location</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function plan(){
+  var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var lanes=PLAN.map(function(r){return '<div class="lbl"><b>'+r[0]+'</b></div><div class="lane">'+r[1].map(function(b){return '<div class="bk" style="left:'+(b[1]/12*100)+'%;width:'+((b[2]-b[1])/12*100)+'%;background:'+b[3]+'" title="'+b[0]+'">'+b[0]+'</div>'}).join('')+'<div class="today" style="left:'+(0.55/12*100)+'%"></div></div>';}).join('');
+  return head('Work planner','Programme for 2027 across live projects')+
+  '<div class="card scroll"><div class="gantt" style="min-width:720px"><div class="lbl sub" style="border-bottom:1px solid var(--border)">Project</div><div class="hd">'+m.map(function(x){return '<div>'+x+'</div>'}).join('')+'</div>'+lanes+'</div></div>'+
+  '<p class="note">The brass line marks today. Stages link to the people and equipment booked against them.</p>';
+}
+var CHAT=[];
+var QA=[
+ ['Who can I send to Project Dunmore on Thursday?',function(){
+   var free=[];Object.keys(SCHED).forEach(function(i){var v=SCHED[i][3];if(!v||v==='p4')free.push(PEOPLE[i]);});
+   var ok=PEOPLE.filter(function(p){return p.auth.length&&Math.min.apply(null,p.auth.concat(p.tk).map(function(x){return days(d(x[1]))}))>=0});
+   return 'Free or already on Dunmore on Thursday 21 January, with authorisations in date:\n\n'+PEOPLE.filter(function(p){return free.indexOf(p)>-1&&ok.indexOf(p)>-1}).map(function(p){return '• '+p.n+', '+p.r+' ('+p.auth.map(function(a){return a[0]}).join(', ')+')'}).join('\n')+'\n\nNot shown, because a card or authorisation has expired: '+PEOPLE.filter(function(p){return free.indexOf(p)>-1&&ok.indexOf(p)<0&&p.auth.length}).map(function(p){var x=p.auth.concat(p.tk).filter(function(y){return days(d(y[1]))<0})[0];return p.n+' ('+x[0]+')'}).join(', ')+'.';}],
+ ['What expires in the next 30 days?',function(){
+   var s=allExpiries().filter(function(e){return e.n>=0&&e.n<=30}).sort(function(a,b){return a.n-b.n});
+   return 'Due in the next 30 days:\n\n'+s.map(function(e){return '• '+e.who+': '+e.what+', '+fmt(d(e.date))+' ('+e.n+' days)'}).join('\n')+'\n\nAlready expired: '+allExpiries().filter(function(e){return e.n<0}).map(function(e){return e.who+' ('+e.what+')'}).join(', ')+'.';}],
+ ['Are there any clashes this week?',function(){
+   var c=clashes();return c.length?c.map(function(x){return '• '+x.who+' is booked on '+x.a.map(pname).join(' and ')+' on '+x.day+'.'}).join('\n')+'\n\nSuggested fix: Jordan Ellis is already on Cedar all week, so keep Marek on Birch and let Jordan cover Cedar.':'No clashes this week.';}],
+ ['Which equipment is overdue?',function(){
+   var o=EQUIP.filter(function(e){return days(d(e[3]))<0});
+   return o.length?o.map(function(e){return '• '+e[0]+' ('+e[1]+'), due '+fmt(d(e[3]))+', currently at '+e[4]}).join('\n')+'\n\nIt should be quarantined until it is recalibrated.':'Nothing is overdue.';}],
+ ['Draft a weekly update for Project Alder',function(){
+   return 'Project Alder, week ending 22 January 2027\n\nProgress: commissioning 82% complete. Alex Morrow (SAP) and Hannah Doyle on site Monday to Friday, except Wednesday and Thursday when Alex covers Dunmore.\n\nNext week: complete protection testing and prepare for handover in May.\n\nRisks: Hannah Doyle\'s confined space training expires on 29 January. Book a refresher before further tank or cellar entry.';}]
+];
+function ai(){
+  if(!CHAT.length)CHAT.push(['a','Ask about people, credentials, equipment or projects. In this demo the answers are worked out from the sample data on the other screens.']);
+  return head('AI agents','Questions answered from your own project data')+
+  '<div class="card chat"><div class="msgs" id="msgs" aria-live="polite">'+CHAT.map(function(m){return '<div class="m '+m[0]+'">'+esc(m[1])+'</div>'}).join('')+'</div>'+
+  '<div class="sugs">'+QA.map(function(q,i){return '<button type="button" data-q="'+i+'">'+q[0]+'</button>'}).join('')+'</div></div>'+
+  '<p class="note">On the live platform you type any question. The demo is limited to these sample questions.</p>';
+}
+
+/* ── router ──────────────────────────────────────────────────────────────── */
+var R={dash:dash,sched:sched,team:team,equip:equip,plan:plan,ai:ai},cur='dash';
+function navHtml(mob){return SCREENS.map(function(s){return '<button type="button" data-s="'+s[0]+'"'+(cur===s[0]?' aria-current="page"':'')+'>'+(mob?'':'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[s[0]]+'</svg>')+s[1]+'</button>'}).join('');}
+var view=document.getElementById('view');
+function render(focus){
+  document.getElementById('nav').innerHTML=navHtml(false);
+  document.getElementById('mobnav').innerHTML=navHtml(true);
+  view.innerHTML=R[cur]();
+  var ms=document.getElementById('msgs');if(ms)ms.scrollTop=ms.scrollHeight;
+  if(focus)view.focus({preventScroll:true});
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s){cur=b.dataset.s;try{history.replaceState(null,'','#'+cur)}catch(x){}render(true);window.scrollTo(0,0);}
+  else if(b.dataset.f){schedFilter=b.dataset.f;render();}
+  else if(b.dataset.q){var q=QA[+b.dataset.q];CHAT.push(['u',q[0]]);CHAT.push(['a',q[1]()]);render();}
+});
+var h=(location.hash||'').slice(1);if(R[h])cur=h;
+render();
+})();
+</script>
+</body>
+</html>

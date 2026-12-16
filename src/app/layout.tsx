@@ -3,9 +3,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://safetconsultancy.co.uk"),
-  title: "Safe-T Consultancy | Superyacht Safety, Technical & Project Management",
+  title: "Safe T Consultancy | Marine and Energy",
   description:
-    "Engineering-led safety, technical and project management consultancy for superyachts. New builds, refits, commissioning and MGN 681 lithium-ion compliance, worldwide.",
+    "Technical project management for yachts, and AI business management solutions for energy.",
 };
 
 export default function RootLayout({
@@ -14,8 +14,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full">{children}</body>
+    <html lang="en-GB">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
