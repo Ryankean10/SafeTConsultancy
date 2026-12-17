@@ -4,7 +4,7 @@ export type BriefMessage = { role: "assistant" | "user"; content: string };
 
 export const MAX_QUESTIONS = 5;
 export const MAX_ANSWER_CHARS = 2000;
-export const BRIEF_MODEL = "claude-sonnet-5-5";
+export const BRIEF_MODEL = "claude-opus-5-5";
 
 export const OPENERS: Record<Sector, string> = {
   marine:

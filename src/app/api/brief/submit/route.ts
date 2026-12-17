@@ -1,14 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import Anthropic from "@anthropic-ai/sdk";
 import {
-  BRIEF_MODEL,
   isSector,
   parseTranscript,
   summaryPrompt,
-  toClaudeMessages,
   type BriefMessage,
   type Sector,
 } from "@/lib/brief/config";
+import { askClaude } from "@/lib/brief/claude";
 
 export const dynamic = "force-dynamic";
 
@@ -23,31 +21,14 @@ function clean(v: unknown, max = 200) {
 }
 
 async function summarise(sector: Sector, transcript: BriefMessage[]) {
-  if (!process.env.ANTHROPIC_API_KEY) return null;
-  try {
-    const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-    const transcriptText = transcript
-      .map((m) => `${m.role === "assistant" ? "Question" : "Visitor"}: ${m.content}`)
-      .join("\n\n");
-    const res = await anthropic.messages.create({
-      model: BRIEF_MODEL,
-      max_tokens: 700,
-      system: summaryPrompt(sector),
-      messages: [
-        ...toClaudeMessages(sector, []),
-        { role: "assistant", content: "Understood. Send the conversation." },
-        { role: "user", content: `<conversation>\n${transcriptText}\n</conversation>` },
-      ],
-    });
-    return res.content
-      .filter((b) => b.type === "text")
-      .map((b) => b.text)
-      .join("")
-      .trim() || null;
-  } catch (err) {
-    console.error("brief summary failed", err);
-    return null;
-  }
+  const transcriptText = transcript
+    .map((m) => `${m.role === "assistant" ? "Question" : "Visitor"}: ${m.content}`)
+    .join("\n\n");
+  return askClaude(
+    summaryPrompt(sector),
+    [{ role: "user", content: `<conversation>\n${transcriptText}\n</conversation>` }],
+    8000
+  );
 }
 
 export async function POST(req: NextRequest) {
