@@ -139,9 +139,12 @@ export default function MarinePage() {
               </div>
             </div>
             <div className="aside-block li-ion-note">
-              <span className="eyebrow">Also available</span>
-              <p><strong>Lithium-ion battery compliance review.</strong> Owner-side assessment of battery storage and charging against flag and class requirements, including MCA MGN 681 Amendment 1 ahead of the 1 January 2027 UK Type Approval deadline for small electric craft batteries. Scoped per boat, fixed fee agreed in writing.</p>
-              <Link className="link" href="/services#lithium-ion">Scope and terms</Link>
+              <div className="li-ion-note-text">
+                <span className="eyebrow">Also available</span>
+                <p><strong>Lithium-ion battery compliance review.</strong> Owner-side assessment of battery storage and charging against flag and class requirements, including MCA MGN 681 Amendment 1 ahead of the 1 January 2027 UK Type Approval deadline for small electric craft batteries. Scoped per boat, fixed fee agreed in writing.</p>
+                <Link className="link" href="/services#lithium-ion">Scope and terms</Link>
+              </div>
+              <Image src="/images/tender-garage.jpg" width={1500} height={1001} alt="Yacht tender garage with personal watercraft and an electric scooter stowed together." loading="lazy" />
             </div>
           </div>
         </section>
@@ -282,7 +285,7 @@ export default function MarinePage() {
           </div>
         </section>
 
-        <section className="cta-band dark">
+        <section className="cta-band dark cta-photo">
           <div className="wrap cta">
             <span className="eyebrow">Start here</span>
             <h2>Tell us about the vessel.</h2>

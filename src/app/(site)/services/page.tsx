@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -157,6 +158,10 @@ export default function ServicesPage() {
                   <p>Scoped per boat, for a fixed fee agreed in writing before work starts. Flag, class and insurer requirements are confirmed for your boat as part of the review.</p>
                 </div>
               </div>
+            </div>
+            <div className="li-ion-photos">
+              <Image src="/images/tender-garage.jpg" width={1500} height={1001} alt="Yacht tender garage with personal watercraft, a tender and an electric scooter stowed together." loading="lazy" />
+              <Image src="/images/seabob-beach.jpg" width={1120} height={1400} alt="Two electric underwater scooters on the water's edge." loading="lazy" />
             </div>
           </div>
         </section>
