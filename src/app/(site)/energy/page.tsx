@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import BriefAssistant from "@/components/BriefAssistant";
 
 export const metadata: Metadata = {
   title: "Energy | Safe T Consultancy",
@@ -151,15 +152,11 @@ export default function EnergyPage() {
             <div className="prose">
               <span className="eyebrow">Get in touch</span>
               <h2>Tell us how your team works today.</h2>
-              <ul className="ticks">
-                <li>What your company does: HV, battery storage, renewables, networks</li>
-                <li>Roughly how many people and live projects</li>
-                <li>What you run on spreadsheets, email or paper today</li>
-                <li>Which modules interest you, or what you would want built</li>
-              </ul>
+              <p className="muted">A few quick questions, no more than five. They will follow what you tell me.</p>
+              <BriefAssistant sector="energy" />
             </div>
             <div className="aside-block">
-              <span className="eyebrow">Email</span>
+              <span className="eyebrow">Prefer email?</span>
               <p className="addr">admin@safetconsultancy.co.uk</p>
               <div className="actions">
                 <Link
@@ -169,6 +166,13 @@ export default function EnergyPage() {
                   Email an enquiry
                 </Link>
               </div>
+              <span className="k">Useful to include</span>
+              <ul className="ticks">
+                <li>What your company does: HV, battery storage, renewables, networks</li>
+                <li>Roughly how many people and live projects</li>
+                <li>What you run on spreadsheets, email or paper today</li>
+                <li>Which modules interest you, or what you would want built</li>
+              </ul>
               <dl className="facts-light" style={{width:"100%"}}>
                 <div><dt>Phone</dt><dd><Link className="link" href="tel:+447598242015">+44 7598 242 015</Link></dd></div>
                 <div><dt>Based</dt><dd>Glasgow, United Kingdom</dd></div>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import CopyEmailButton from "./CopyEmailButton";
+import BriefAssistant from "@/components/BriefAssistant";
 
 export const metadata: Metadata = {
   title: "Contact | Safe T Consultancy",
@@ -30,18 +31,13 @@ export default function ContactPage() {
           <div className="wrap contact-grid">
 
             <div className="prose">
-              <h2>Useful to include</h2>
-              <ul className="ticks">
-                <li>The vessel&apos;s length, and the yard or builder</li>
-                <li>Where it is: under construction, delivered, or heading into a refit</li>
-                <li>What has gone wrong, or what is planned</li>
-                <li>Your role: captain, manager, owner&apos;s representative or adviser</li>
-                <li>Any dates that matter, such as delivery, the end of a warranty period or a yard slot</li>
-              </ul>
+              <h2>A few quick questions.</h2>
+              <p className="muted">No more than five, and they will follow what you tell me. It takes a couple of minutes.</p>
+              <BriefAssistant sector="marine" />
             </div>
 
             <div className="aside-block">
-              <span className="eyebrow">Email</span>
+              <span className="eyebrow">Prefer email?</span>
               <p className="addr">admin@safetconsultancy.co.uk</p>
               <div className="actions">
                 <Link
@@ -52,6 +48,14 @@ export default function ContactPage() {
                 </Link>
                 <CopyEmailButton />
               </div>
+              <span className="k">Useful to include</span>
+              <ul className="ticks">
+                <li>The vessel&apos;s length, and the yard or builder</li>
+                <li>Where it is: under construction, delivered, or heading into a refit</li>
+                <li>What has gone wrong, or what is planned</li>
+                <li>Your role: captain, manager, owner&apos;s representative or adviser</li>
+                <li>Any dates that matter, such as delivery, the end of a warranty period or a yard slot</li>
+              </ul>
               <dl className="facts-light" style={{width:"100%"}}>
                 <div><dt>Phone</dt><dd><Link className="link" href="tel:+447598242015">+44 7598 242 015</Link></dd></div>
                 <div><dt>Based</dt><dd>Glasgow, United Kingdom</dd></div>
