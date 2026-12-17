@@ -45,7 +45,6 @@ export default function MarinePage() {
             <path className="glass" d="M492,47 L668,37"/>
             <path className="dim" d="M0,172 H1200"/>
             <path className="dim" d="M60,218 H1150 M60,212 V224 M1150,212 V224"/>
-            <text x="60" y="233">General arrangement, indicative profile</text>
           </svg>
         </section>
 
