@@ -14,7 +14,6 @@ export const metadata: Metadata = {
 export default function EnergyPage() {
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
       <SiteHeader variant="energy" />
 
       <main id="main">

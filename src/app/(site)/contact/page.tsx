@@ -14,7 +14,6 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
       <SiteHeader variant="marine" currentPath="/contact" />
 
       <main id="main">

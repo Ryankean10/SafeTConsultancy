@@ -13,7 +13,6 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
       <SiteHeader variant="marine" currentPath="/work" />
 
       <main id="main">

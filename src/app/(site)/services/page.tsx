@@ -12,7 +12,6 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
       <SiteHeader variant="marine" currentPath="/services" />
 
       <main id="main">

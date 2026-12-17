@@ -12,7 +12,6 @@ export const metadata: Metadata = {
 export default function GatePage() {
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
       <SiteHeader variant="gate" />
 
       <main id="main" className="gate-main">
