@@ -20,7 +20,7 @@ export default function ServicesPage() {
           <div className="wrap">
             <span className="eyebrow">Services</span>
             <h1>Four packages, one technical lead.</h1>
-            <p className="lede">Each package has a defined scope, agreed in writing before work starts. They can run alone or in sequence on the same vessel. Lithium-ion systems are covered inside the work wherever they arise.</p>
+            <p className="lede">Each package has a defined scope, agreed in writing before work starts. They can run alone or in sequence on the same vessel. A lithium-ion battery compliance review is also available on its own.</p>
           </div>
         </section>
 
@@ -128,14 +128,41 @@ export default function ServicesPage() {
           </div>
         </div>
 
-        <section className="section tint">
-          <div className="wrap cols-2">
-            <div className="aside-block" id="lithium-ion">
-              <span className="eyebrow">Also available</span>
-              <h3>Lithium-ion battery compliance review</h3>
-              <p>A review of your lithium-ion battery storage, charging and onboard procedures against flag and class requirements, including MGN 681 Amendment 1. Scoped per boat.</p>
-              <p className="muted">UK Type Approval for lithium-ion charging and storage containers on UK-registered yachts applies from 1 January 2027.</p>
+        <section className="section tint" id="lithium-ion">
+          <div className="wrap">
+            <div className="pkg">
+              <div className="pkg-title">
+                <span className="eyebrow">Also available</span>
+                <h2>Lithium&#8209;ion battery compliance review</h2>
+                <p>An owner-side assessment of how lithium-ion batteries are stored, charged and managed on board, checked against flag and class requirements, with written findings you can act on in a yard period or hand to your insurer.</p>
+              </div>
+              <div className="pkg-body">
+                <div className="facet">
+                  <span className="k">MGN 681 Amendment 1</span>
+                  <p>From 1 January 2027, lithium-ion battery storage and charging containers placed on board UK-registered yachts must be UK Type Approved under MCA MGN 681 (M) Amendment 1. That requirement covers batteries for small electric craft: e-tenders, e-foils and jetboards, Seabobs, electric PWCs, drones and spares.</p>
+                  <p>It does not cover the yacht&apos;s propulsion or house battery system; we review that separately against flag and class requirements. Containers already on board before that date can remain in use, with replacement recommended as soon as possible.</p>
+                </div>
+                <div className="facet">
+                  <span className="k">The review covers</span>
+                  <ul className="ticks">
+                    <li>Every lithium-ion battery on board (craft, toys, drones and spares) and where each one is stored and charged</li>
+                    <li>Storage and charging arrangements against MGN 681 Amendment 1</li>
+                    <li>Ventilation, isolation, fire detection and suppression</li>
+                    <li>Onboard procedures, risk assessments and crew training records</li>
+                    <li>If a refit is planned, the specification and integration of certified equipment (power, ventilation, alarms and suppression) rather than an interim fix</li>
+                  </ul>
+                </div>
+                <div className="facet">
+                  <span className="k">Terms</span>
+                  <p>Scoped per boat, for a fixed fee agreed in writing before work starts. Flag, class and insurer requirements are confirmed for your boat as part of the review.</p>
+                </div>
+              </div>
             </div>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="wrap cols-2">
             <div className="aside-block">
               <span className="eyebrow">Also available</span>
               <h3>Owner survey and snagging</h3>

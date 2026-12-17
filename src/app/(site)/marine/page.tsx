@@ -138,6 +138,11 @@ export default function MarinePage() {
                 <Link className="link" href="/services#setup">Scope and terms</Link>
               </div>
             </div>
+            <div className="aside-block li-ion-note">
+              <span className="eyebrow">Also available</span>
+              <p><strong>Lithium-ion battery compliance review.</strong> Owner-side assessment of battery storage and charging against flag and class requirements, including MCA MGN 681 Amendment 1 ahead of the 1 January 2027 UK Type Approval deadline for small electric craft batteries. Scoped per boat, fixed fee agreed in writing.</p>
+              <Link className="link" href="/services#lithium-ion">Scope and terms</Link>
+            </div>
           </div>
         </section>
 
