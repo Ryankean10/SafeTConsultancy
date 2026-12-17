@@ -4,6 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import CopyEmailButton from "./CopyEmailButton";
 import BriefAssistant from "@/components/BriefAssistant";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "Contact | Safe T Consultancy",
@@ -46,6 +47,7 @@ export default function ContactPage() {
                   Email a brief
                 </Link>
                 <CopyEmailButton />
+                <WhatsAppButton message="Hi, I'd like to discuss a vessel with Safe T Consultancy." />
               </div>
               <span className="k">Useful to include</span>
               <ul className="ticks">

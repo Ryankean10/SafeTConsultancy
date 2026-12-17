@@ -4,6 +4,7 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BriefAssistant from "@/components/BriefAssistant";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "Energy | Safe T Consultancy",
@@ -164,6 +165,7 @@ export default function EnergyPage() {
                 >
                   Email an enquiry
                 </Link>
+                <WhatsAppButton message="Hi, I'd like to find out more about the Safe T management platform for energy businesses." />
               </div>
               <span className="k">Useful to include</span>
               <ul className="ticks">

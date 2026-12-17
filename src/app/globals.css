@@ -579,3 +579,6 @@ figcaption { font-size: 0.8rem; letter-spacing: 0.02em; color: var(--ink-soft); 
 .brief-done p { color: var(--ink-soft); }
 .contact-side { display: grid; gap: 20px; align-content: start; }
 @media (max-width: 640px) { .brief-fields { grid-template-columns: minmax(0, 1fr); } .brief-log p { max-width: 100%; } }
+
+.btn-whatsapp { display: inline-flex; align-items: center; gap: 8px; background: #1f7a4d; border-color: #1f7a4d; color: #fff; }
+.btn-whatsapp:hover { background: #176240; border-color: #176240; }
