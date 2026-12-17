@@ -582,3 +582,5 @@ figcaption { font-size: 0.8rem; letter-spacing: 0.02em; color: var(--ink-soft); 
 
 .btn-whatsapp { display: inline-flex; align-items: center; gap: 8px; background: #1f7a4d; border-color: #1f7a4d; color: #fff; }
 .btn-whatsapp:hover { background: #176240; border-color: #176240; }
+.foot .btn-whatsapp { margin-top: 6px; padding: 10px 16px; color: #fff; }
+.foot .btn-whatsapp:hover { color: #fff; }

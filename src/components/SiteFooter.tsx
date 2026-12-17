@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 type Variant = "marine" | "energy" | "gate";
 
@@ -52,6 +53,17 @@ export default function SiteFooter({ variant = "marine", fine }: Props) {
             <ul>
               <li><Link href="mailto:admin@safetconsultancy.co.uk">admin@safetconsultancy.co.uk</Link></li>
               <li><Link href="tel:+447598242015">+44 7598 242 015</Link></li>
+              <li>
+                <WhatsAppButton
+                  message={
+                    variant === "energy"
+                      ? "Hi, I'd like to find out more about the Safe T management platform for energy businesses."
+                      : variant === "marine"
+                        ? "Hi, I'd like to discuss a vessel with Safe T Consultancy."
+                        : "Hi, I'd like to talk to Safe T Consultancy."
+                  }
+                />
+              </li>
             </ul>
           </div>
         </div>
